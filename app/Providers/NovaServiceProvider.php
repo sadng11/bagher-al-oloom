@@ -7,6 +7,9 @@ use App\Nova\BottomText;
 use App\Nova\Dashboards\Main;
 use App\Nova\Dashboards\UserInsights;
 use App\Nova\ImageSlider;
+use App\Nova\Manuscript;
+use App\Nova\ManuscriptCategory;
+use App\Nova\ManuscriptFile;
 use App\Nova\Photo;
 use App\Nova\PhotoAlbum;
 use App\Nova\ReligiousPractice;
@@ -50,6 +53,7 @@ class   NovaServiceProvider extends NovaApplicationServiceProvider
         Nova::serving(function () {
             Nova::script('album-photos', public_path('admin/js/album-photos.js'));
             Nova::script('religious-section-group', public_path('admin/js/religious-section-group.js'));
+            Nova::script('manuscript-files', public_path('admin/js/manuscript-files.js'));
         });
 
         Nova::footer(function ($request) {
@@ -85,6 +89,12 @@ class   NovaServiceProvider extends NovaApplicationServiceProvider
                     MenuItem::resource(ReligiousPractice::class),
                     MenuItem::resource(ReligiousSection::class),
                 ])->icon('calendar')->collapsable(),
+
+                MenuSection::make(__('Manuscripts & Sources'), [
+                    MenuItem::resource(Manuscript::class),
+                    MenuItem::resource(ManuscriptCategory::class),
+                    MenuItem::resource(ManuscriptFile::class),
+                ])->icon('book-open')->collapsable(),
 
                 MenuSection::make(__('Web Site'), [
                     MenuItem::resource(SiteContent::class),

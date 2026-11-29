@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\ManuscriptChunkUploadController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ContentController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LibraryController;
+use App\Http\Controllers\ManuscriptController;
 use App\Http\Controllers\PhotoGalleryController;
 use App\Http\Controllers\ReligiousPracticeController;
 use App\Http\Controllers\ScholarWorkController;
@@ -44,6 +46,23 @@ Route::get('religious-practices/{section:slug}', [ReligiousPracticeController::c
 Route::get('religious-practices/{section:slug}/{day}', [ReligiousPracticeController::class, 'showDay'])
     ->where('day', '[1-9]|[12][0-9]|30')
     ->name('religious_practices.day');
+Route::get('manuscripts', [ManuscriptController::class, 'index'])->name('manuscripts.index');
+Route::get('manuscripts/item/{manuscript}', [ManuscriptController::class, 'show'])
+    ->whereNumber('manuscript')
+    ->name('manuscripts.show');
+Route::get('manuscripts/item/{manuscript}/file/{file}', [ManuscriptController::class, 'serveFile'])
+    ->whereNumber(['manuscript', 'file'])
+    ->name('manuscripts.file.serve');
+Route::get('manuscripts/item/{manuscript}/download/{file}', [ManuscriptController::class, 'downloadFile'])
+    ->whereNumber(['manuscript', 'file'])
+    ->name('manuscripts.file.download');
+Route::get('manuscripts/{category:slug}', [ManuscriptController::class, 'category'])->name('manuscripts.category');
+Route::middleware('nova:api')->group(function () {
+    Route::post('nova-api/manuscripts/upload-chunk', [ManuscriptChunkUploadController::class, 'uploadChunk'])
+        ->name('nova.manuscripts.upload_chunk');
+    Route::post('nova-api/manuscripts/upload-complete', [ManuscriptChunkUploadController::class, 'completeUpload'])
+        ->name('nova.manuscripts.upload_complete');
+});
 Route::get('contact', [ContactController::class, 'index'])->name('contact');
 Route::post('contact', [ContactController::class, 'contact'])->name('contact.post');
 

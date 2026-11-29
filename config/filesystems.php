@@ -73,6 +73,21 @@ return [
             'throw' => false,
         ],
 
+        'manuscripts' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/manuscripts'),
+            'url' => '/storage/manuscripts',
+            'visibility' => 'public',
+            'throw' => false,
+        ],
+
+        'manuscripts_private' => [
+            'driver' => 'local',
+            'root' => storage_path('app/manuscripts_private'),
+            'visibility' => 'private',
+            'throw' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),
