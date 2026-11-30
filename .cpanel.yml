@@ -1,4 +1,4 @@
 ---
 deployment:
   tasks:
-    - /bin/ls -l /opt/cpanel/composer/bin/composer /usr/local/bin/composer /usr/bin/composer > /home/oloom/deploy-tools.txt 2>&1
+    - /usr/local/bin/php /home/oloom/tools/composer.phar --version > /home/oloom/deploy-tools.txt 2>&1
