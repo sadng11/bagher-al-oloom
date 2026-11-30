@@ -1,4 +1,5 @@
 ---
 deployment:
   tasks:
-    - /bin/sh -c 'command -v cp; command -v tar; command -v node; command -v npm; command -v git; command -v bash' > /home/oloom/deploy-tools.txt 2>&1
+    - /bin/git -C /home/oloom/public_html log -1 --oneline > /home/oloom/deploy-check.txt 2>&1
+    - /bin/git -C /home/oloom/public_html status --short --untracked-files=no >> /home/oloom/deploy-check.txt 2>&1
