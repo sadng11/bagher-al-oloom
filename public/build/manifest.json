@@ -1,0 +1,16 @@
+{
+  "resources/png/asfalt-dark.png": {
+    "file": "assets/asfalt-dark.7aec3784.png",
+    "src": "resources/png/asfalt-dark.png"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app.b0d04b8c.js",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/css/app.css": {
+    "file": "assets/app.a12f5e64.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  }
+}
