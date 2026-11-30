@@ -1,4 +1,4 @@
 ---
 deployment:
   tasks:
-    - /usr/local/bin/php /home/oloom/tools/composer.phar --working-dir=/home/oloom/repositories/website install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-scripts > /home/oloom/deploy-tools.txt 2>&1
+    - /bin/sh -c 'command -v cp; command -v tar; command -v node; command -v npm; command -v git; command -v bash' > /home/oloom/deploy-tools.txt 2>&1
