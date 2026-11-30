@@ -1,4 +1,4 @@
 ---
 deployment:
   tasks:
-    - /bin/echo "Deployment test successful" > /home/oloom/deploy-test.txt
+    - /bin/sh -c 'command -v rsync; command -v php; command -v composer; php -v' > /home/oloom/deploy-tools.txt 2>&1
