@@ -1,4 +1,5 @@
 ---
 deployment:
   tasks:
-    - /bin/sh -c 'command -v rsync; command -v php; command -v composer; php -v' > /home/oloom/deploy-tools.txt 2>&1
+    - /usr/local/bin/ea-php82 -v > /home/oloom/deploy-tools.txt 2>&1
+    - /usr/local/bin/ea-php82 -m >> /home/oloom/deploy-tools.txt 2>&1
