@@ -1,0 +1,4 @@
+---
+deployment:
+  tasks:
+    - /bin/echo "Deployment test successful" > /home/oloom/deploy-test.txt
