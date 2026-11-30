@@ -1,4 +1,4 @@
 ---
 deployment:
   tasks:
-    - /usr/local/bin/php /home/oloom/tools/composer.phar --working-dir=/home/oloom/repositories/website check-platform-reqs --lock --no-dev > /home/oloom/deploy-tools.txt 2>&1
+    - /usr/local/bin/php /home/oloom/tools/composer.phar --working-dir=/home/oloom/repositories/website install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-scripts > /home/oloom/deploy-tools.txt 2>&1
