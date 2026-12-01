@@ -4,7 +4,8 @@ deployment:
     - >-
       /bin/bash -c '
       set -e;
-      cp -a /home/oloom/public_html/storage/. /home/oloom/application/storage/;
-      du -sh /home/oloom/application/storage;
-      echo "Storage copied successfully"
+      cd /home/oloom/application;
+      /usr/local/bin/php artisan package:discover;
+      /usr/local/bin/php artisan nova:publish;
+      /usr/local/bin/php artisan migrate:status
       ' > /home/oloom/prepare.log 2>&1
