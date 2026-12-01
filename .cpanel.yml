@@ -3,8 +3,8 @@ deployment:
   tasks:
     - >-
       /bin/bash -c '
-      du -sh /home/oloom/public_html/storage;
-      ls -la /home/oloom/public_html;
-      ls -la /home/oloom/public_html/public;
-      df -h /home/oloom
+      set -e;
+      cp -a /home/oloom/public_html/storage/. /home/oloom/application/storage/;
+      du -sh /home/oloom/application/storage;
+      echo "Storage copied successfully"
       ' > /home/oloom/prepare.log 2>&1
