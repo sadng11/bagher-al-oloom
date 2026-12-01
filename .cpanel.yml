@@ -1,5 +1,4 @@
 ---
 deployment:
   tasks:
-    - /bin/git -C /home/oloom/public_html log -1 --oneline > /home/oloom/deploy-check.txt 2>&1
-    - /bin/git -C /home/oloom/public_html status --short --untracked-files=no >> /home/oloom/deploy-check.txt 2>&1
+    - /bin/bash /home/oloom/repositories/website/deployment/prepare.sh > /home/oloom/prepare.log 2>&1
