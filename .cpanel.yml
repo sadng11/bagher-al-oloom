@@ -1,4 +1,12 @@
 ---
 deployment:
   tasks:
-    - /bin/bash /home/oloom/repositories/website/deployment/prepare.sh > /home/oloom/prepare.log 2>&1
+    - >-
+      /bin/bash -c '
+      set -e;
+      umask 077;
+      cp /home/oloom/public_html/.env /home/oloom/application/.env;
+      chmod 600 /home/oloom/application/.env;
+      cd /home/oloom/application;
+      /usr/local/bin/php artisan --version
+      ' > /home/oloom/prepare.log 2>&1
