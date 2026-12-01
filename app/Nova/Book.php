@@ -3,6 +3,7 @@
 namespace App\Nova;
 
 use App\Models\BookStatus;
+use App\Nova\Concerns\ScopesByBookSection;
 use Illuminate\Http\Request;
 use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\Boolean;
@@ -18,6 +19,16 @@ use Laravel\Nova\Http\Requests\NovaRequest;
 
 class Book extends Resource
 {
+    use ScopesByBookSection;
+
+    /**
+     * Get the book section owned by this resource.
+     */
+    protected static function resourceBookSection(): string
+    {
+        return \App\Models\Book::SECTION_WRITER;
+    }
+
     /**
      * The model the resource corresponds to.
      *

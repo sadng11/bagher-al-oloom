@@ -7,6 +7,13 @@ use App\Nova\BottomText;
 use App\Nova\Dashboards\Main;
 use App\Nova\Dashboards\UserInsights;
 use App\Nova\ImageSlider;
+use App\Nova\Manuscript;
+use App\Nova\ManuscriptCategory;
+use App\Nova\ManuscriptFile;
+use App\Nova\Photo;
+use App\Nova\PhotoAlbum;
+use App\Nova\ReligiousPractice;
+use App\Nova\ReligiousSection;
 use App\Nova\SiteContent;
 use App\Nova\Sound;
 use App\Nova\SoundCategory;
@@ -16,6 +23,7 @@ use App\Observers\BookObserver;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
+use Laravel\Nova\Contracts\QueryBuilder;
 use Laravel\Nova\Menu\Menu;
 use Laravel\Nova\Menu\MenuGroup;
 use Laravel\Nova\Menu\MenuItem;
@@ -34,9 +42,19 @@ class   NovaServiceProvider extends NovaApplicationServiceProvider
     public function boot()
     {
         parent::boot();
+        $this->app->bind(QueryBuilder::class, function ($app, $parameters) {
+            return new \App\Nova\Query\Builder(...$parameters);
+        });
         Nova::enableRTL();
 //        Nova::withBreadcrumbs();
         Observable::make(Book::class, BookObserver::class);
+        Observable::make(\App\Models\ScholarWork::class, BookObserver::class);
+
+        Nova::serving(function () {
+            Nova::script('album-photos', public_path('admin/js/album-photos.js'));
+            Nova::script('religious-section-group', public_path('admin/js/religious-section-group.js'));
+            Nova::script('manuscript-files', public_path('admin/js/manuscript-files.js'));
+        });
 
         Nova::footer(function ($request) {
             return Blade::render('
@@ -56,10 +74,27 @@ class   NovaServiceProvider extends NovaApplicationServiceProvider
                 MenuSection::make(__('Content & Book'), [
                     MenuItem::resource(\App\Nova\Book::class),
                     MenuItem::resource(\App\Nova\BookContent::class),
+                    MenuItem::resource(\App\Nova\ScholarWork::class),
                     MenuItem::resource(Writer::class),
                     MenuItem::resource(SoundCategory::class),
                     MenuItem::resource(Sound::class),
                 ])->icon('document-text')->collapsable(),
+
+                MenuSection::make(__('Images'), [
+                    MenuItem::resource(PhotoAlbum::class),
+                    MenuItem::resource(Photo::class),
+                ])->icon('photograph')->collapsable(),
+
+                MenuSection::make(__('Religious Practices'), [
+                    MenuItem::resource(ReligiousPractice::class),
+                    MenuItem::resource(ReligiousSection::class),
+                ])->icon('calendar')->collapsable(),
+
+                MenuSection::make(__('Manuscripts & Sources'), [
+                    MenuItem::resource(Manuscript::class),
+                    MenuItem::resource(ManuscriptCategory::class),
+                    MenuItem::resource(ManuscriptFile::class),
+                ])->icon('book-open')->collapsable(),
 
                 MenuSection::make(__('Web Site'), [
                     MenuItem::resource(SiteContent::class),
