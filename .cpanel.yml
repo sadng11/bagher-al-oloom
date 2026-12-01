@@ -5,16 +5,13 @@ deployment:
       /bin/bash -c '
       set -euo pipefail;
       cd /home/oloom;
-      test ! -e application-before-merge;
-      mv application application-before-merge;
-      mkdir application;
-      cd repositories/website;
-      git archive HEAD | tar -xf - -C /home/oloom/application;
-      cd /home/oloom/application;
-      cp -p ../application-before-merge/.env .env;
-      cp -a ../application-before-merge/storage/. storage/;
-      /usr/local/bin/php /home/oloom/tools/composer.phar install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-scripts;
-      /usr/local/bin/php artisan package:discover;
-      /usr/local/bin/php artisan nova:publish;
-      /usr/local/bin/php artisan migrate:status
+      mkdir public_html-next;
+      cp -a application/public/. public_html-next/;
+      cp application/deployment/index.php public_html-next/index.php;
+      cp -p public_html/.user.ini public_html/php.ini public_html-next/;
+      cp -a public_html/.well-known public_html-next/;
+      ln -s /home/oloom/application/storage/app/public public_html-next/storage;
+      printf "\n" >> public_html-next/.htaccess;
+      sed -n "/^# BEGIN cPanel-generated php ini directives/,\$p" public_html/.htaccess >> public_html-next/.htaccess;
+      echo "Public directory prepared successfully"
       ' > /home/oloom/prepare.log 2>&1
