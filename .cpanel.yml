@@ -3,8 +3,17 @@ deployment:
   tasks:
     - >-
       /bin/bash -c '
-      set -e;
+      set -euo pipefail;
+      cd /home/oloom;
+      test ! -e application-before-merge;
+      mv application application-before-merge;
+      mkdir application;
+      cd repositories/website;
+      git archive HEAD | tar -xf - -C /home/oloom/application;
       cd /home/oloom/application;
+      cp -p ../application-before-merge/.env .env;
+      cp -a ../application-before-merge/storage/. storage/;
+      /usr/local/bin/php /home/oloom/tools/composer.phar install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-scripts;
       /usr/local/bin/php artisan package:discover;
       /usr/local/bin/php artisan nova:publish;
       /usr/local/bin/php artisan migrate:status
