@@ -1,17 +1,4 @@
 ---
 deployment:
   tasks:
-    - >-
-      /bin/bash -c '
-      set -euo pipefail;
-      cd /home/oloom;
-      mkdir public_html-next;
-      cp -a application/public/. public_html-next/;
-      cp application/deployment/index.php public_html-next/index.php;
-      cp -p public_html/.user.ini public_html/php.ini public_html-next/;
-      cp -a public_html/.well-known public_html-next/;
-      ln -s /home/oloom/application/storage/app/public public_html-next/storage;
-      printf "\n" >> public_html-next/.htaccess;
-      sed -n "/^# BEGIN cPanel-generated php ini directives/,\$p" public_html/.htaccess >> public_html-next/.htaccess;
-      echo "Public directory prepared successfully"
-      ' > /home/oloom/prepare.log 2>&1
+    - /bin/bash /home/oloom/repositories/website/deployment/cutover.sh > /home/oloom/cutover.log 2>&1
