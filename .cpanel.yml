@@ -1,4 +1,4 @@
 ---
 deployment:
   tasks:
-    - /bin/bash /home/oloom/repositories/website/deployment/cutover.sh > /home/oloom/cutover.log 2>&1
+    - /bin/bash /home/oloom/repositories/website/deployment/deploy.sh > /home/oloom/deploy.log 2>&1
